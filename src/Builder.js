@@ -285,8 +285,8 @@ export class Builder {
         const pinElement = new Circle(pos.x, pos.y, PINSIZE, 'gold');
         group.append(pinElement);
     
-        let last = pinElement;
         const labels = this.setup.pins[row][pinIndex];
+        if (!labels || !labels.length) return group;
         
         // ← NUEVO: Calcular el número de etiquetas para la columna
         const totalLabels = labels.length;
@@ -298,7 +298,7 @@ export class Builder {
             const label = new PinLabel(text, {
                 backgroundColor: bgcolor,
                 textColor: fgcolor,
-                columnWidth: 160, // ← Ancho fijo por columna
+                columnWidth: COLUMN_WIDTH, // ← Ancho fijo por columna
             });
     
             // ← NUEVO: Alinear por columna en lugar de en cadena
@@ -309,7 +309,6 @@ export class Builder {
             label.alignToColumn(alignment, pinElement, colIndex, padding);
             
             group.append(label);
-            last = label;
         });
     
         return group;
