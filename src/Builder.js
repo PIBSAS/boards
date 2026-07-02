@@ -1,7 +1,7 @@
 import {SvgRoot} from "./elements/SvgRoot.js";
 import {Group} from "./elements/Group.js";
 import {Circle} from "./elements/Circle.js";
-import {PADDING, PINSIZE, PINSPACE} from "./Constants.js";
+import {PADDING, PINSIZE, PINSPACE, COLUMN_WIDTH} from "./Constants.js";
 import {PinLabel} from "./components/PinLabel.js";
 import {Legend} from "./components/Legend.js";
 import {Title} from "./components/Title.js";
