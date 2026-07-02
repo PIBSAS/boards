@@ -279,6 +279,8 @@ export class Builder {
         return group;
     }*/
     
+    // src/Builder.js - MÉTODO createPinWithLabels CORREGIDO
+
     createPinWithLabels(row, pinIndex, alignment) {
         const group = new Group();
         const pos = this.pinPosition(row, pinIndex);
@@ -287,9 +289,9 @@ export class Builder {
     
         const labels = this.setup.pins[row][pinIndex];
         if (!labels || !labels.length) return group;
-        
-        // ← NUEVO: Calcular el número de etiquetas para la columna
-        const totalLabels = labels.length;
+    
+        // Ancho fijo por columna (ajustable)
+        const COLUMN_WIDTH = 150;
         
         labels.forEach((pindata, index) => {
             const [text, type] = pindata.split(':');
@@ -298,16 +300,17 @@ export class Builder {
             const label = new PinLabel(text, {
                 backgroundColor: bgcolor,
                 textColor: fgcolor,
-                columnWidth: COLUMN_WIDTH, // ← Ancho fijo por columna
             });
     
-            // ← NUEVO: Alinear por columna en lugar de en cadena
-            const colIndex = totalLabels - 1 - index; // Invertir para que la primera etiqueta esté más lejos
-            const padding = index === 0 ? PADDING * 3 : PADDING;
+            // Calcular desplazamiento basado en el índice de columna
+            // Cada columna se desplaza COLUMN_WIDTH píxeles
+            const colOffset = index * COLUMN_WIDTH;
             
-            // Usar el nuevo método de alineación por columnas
-            label.alignToColumn(alignment, pinElement, colIndex, padding);
+            // Padding base + offset de columna
+            const padding = (index === 0 ? PADDING * 3 : PADDING) + colOffset;
             
+            // ALINEAR AL PIN, no a la etiqueta anterior
+            label.align(alignment, pinElement, padding);
             group.append(label);
         });
     
