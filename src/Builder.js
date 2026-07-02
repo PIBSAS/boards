@@ -256,7 +256,7 @@ export class Builder {
      * @param {string} alignment The alignment of labels ('leftof', 'rightof', 'above', 'under')
      * @returns {Group} A group containing the pin and its labels
      */
-    createPinWithLabels(row, pinIndex, alignment) {
+    /*createPinWithLabels(row, pinIndex, alignment) {
         const group = new Group();
         const pos = this.pinPosition(row, pinIndex);
         const pinElement = new Circle(pos.x, pos.y, PINSIZE, 'gold');
@@ -277,8 +277,44 @@ export class Builder {
         });
 
         return group;
+    }*/
+    
+    createPinWithLabels(row, pinIndex, alignment) {
+        const group = new Group();
+        const pos = this.pinPosition(row, pinIndex);
+        const pinElement = new Circle(pos.x, pos.y, PINSIZE, 'gold');
+        group.append(pinElement);
+    
+        let last = pinElement;
+        const labels = this.setup.pins[row][pinIndex];
+        
+        // ← NUEVO: Calcular el número de etiquetas para la columna
+        const totalLabels = labels.length;
+        
+        labels.forEach((pindata, index) => {
+            const [text, type] = pindata.split(':');
+            const {bgcolor, fgcolor} = this.setup.types[type] || this.setup.types.default;
+    
+            const label = new PinLabel(text, {
+                backgroundColor: bgcolor,
+                textColor: fgcolor,
+                columnWidth: 160, // ← Ancho fijo por columna
+            });
+    
+            // ← NUEVO: Alinear por columna en lugar de en cadena
+            const colIndex = totalLabels - 1 - index; // Invertir para que la primera etiqueta esté más lejos
+            const padding = index === 0 ? PADDING * 3 : PADDING;
+            
+            // Usar el nuevo método de alineación por columnas
+            label.alignToColumn(alignment, pinElement, colIndex, padding);
+            
+            group.append(label);
+            last = label;
+        });
+    
+        return group;
     }
-
+    
     /**
      * Creates a row of pins
      * @param {string} row The row identifier ('left', 'right', 'top', 'bottom')
