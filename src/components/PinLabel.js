@@ -14,7 +14,7 @@ export class PinLabel extends Group {
             borderRadius = CORNERS,
             backgroundColor = '#f1c863',
             textColor = '#000000',
-            columnWidth = COLUMN_WIDTH
+            columnWidth = COLUMN_WIDTH,
         } = options;
 
         // Create text element
@@ -50,11 +50,19 @@ export class PinLabel extends Group {
     }
 
     alignToColumn(alignment, reference, columnIndex, padding = 0) {
+        // Obtener bounding boxes con validación
         const myBBox = this.getBoundingBox();
-        const refBox = reference.getBoundingBox();
+        const refBBox = reference.getBoundingBox();
+        
+        // Si no hay bounding box, salir
+        if (!myBBox || !refBBox) {
+            console.warn('PinLabel: No bounding box available for alignment');
+            return;
+        }
 
-        const colSpacing = 170;
+        const colSpacing = COLUMN_WIDTH + PADDING;
         const baseX = refBBox.x - (columnIndex * colSpacing);
+
         let targetX = 0;
         let targetY = refBBox.y + (refBBox.height / 2) - (myBBox.height / 2);
         let rotationAngle = 0;
@@ -67,15 +75,18 @@ export class PinLabel extends Group {
                 targetX = baseX + refBBox.width + padding;
                 break;
             case 'above':
-                targetX = baseX;
+                targetX = baseX + (refBBox.width / 2) - (myBBox.width / 2);
                 targetY = refBBox.y - padding - myBBox.height;
                 rotationAngle = -90;
                 break;
             case 'under':
-                targetX = baseX;
+                targetX = baseX + (refBBox.width / 2) - (myBBox.width / 2);
                 targetY = refBBox.y + refBBox.height + padding;
                 rotationAngle = -90;
                 break;
+            default:
+                targetX = baseX;
+                targetY = refBBox.y;
         }
 
         this.setTranslate(targetX, targetY);
