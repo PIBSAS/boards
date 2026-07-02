@@ -3,11 +3,13 @@ const PINSPACE = 254; // 2.54mm The space between pin holes (standard 0.1 inch)
 const PADDING = 100; // 1mm Padding between labels
 const FONTSIZE = 150; // Font size for labels
 const CORNERS = 30; // Corner radius
+const COLUMN_WIDTH = 160;
 
 export {
     PINSIZE,
     PINSPACE,
     PADDING,
     FONTSIZE,
-    CORNERS
+    CORNERS,
+    COLUMN_WIDTH
 }
