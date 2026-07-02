@@ -15,7 +15,7 @@ export class Title extends Group {
         super();
 
         const {
-            fontSize = FONTSIZE * 2, // Larger font size for title
+            fontSize = FONTSIZE * 3, // Larger font size for title
         } = options;
 
         const titleElement = new Text(0, 0, titleText, {

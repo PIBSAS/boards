@@ -26,8 +26,8 @@ export class Builder {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                opacity: 0.5,
-                grayscale: true,
+                opacity: 1,
+                grayscale: false,
             },
             back: {
                 src: '',
@@ -35,8 +35,8 @@ export class Builder {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                opacity: 0.5,
-                grayscale: true,
+                opacity: 1,
+                grayscale: false,
             },
         },
 
@@ -256,7 +256,7 @@ export class Builder {
      * @param {string} alignment The alignment of labels ('leftof', 'rightof', 'above', 'under')
      * @returns {Group} A group containing the pin and its labels
      */
-    /*createPinWithLabels(row, pinIndex, alignment) {
+    createPinWithLabels(row, pinIndex, alignment) {
         const group = new Group();
         const pos = this.pinPosition(row, pinIndex);
         const pinElement = new Circle(pos.x, pos.y, PINSIZE, 'gold');
@@ -276,44 +276,6 @@ export class Builder {
             last = label;
         });
 
-        return group;
-    }*/
-    
-    // src/Builder.js - MÉTODO createPinWithLabels CORREGIDO
-
-    createPinWithLabels(row, pinIndex, alignment) {
-        const group = new Group();
-        const pos = this.pinPosition(row, pinIndex);
-        const pinElement = new Circle(pos.x, pos.y, PINSIZE, 'gold');
-        group.append(pinElement);
-    
-        const labels = this.setup.pins[row][pinIndex];
-        if (!labels || !labels.length) return group;
-    
-        // Ancho fijo por columna (ajustable)
-        const COLUMN_WIDTH = 150;
-        
-        labels.forEach((pindata, index) => {
-            const [text, type] = pindata.split(':');
-            const {bgcolor, fgcolor} = this.setup.types[type] || this.setup.types.default;
-    
-            const label = new PinLabel(text, {
-                backgroundColor: bgcolor,
-                textColor: fgcolor,
-            });
-    
-            // Calcular desplazamiento basado en el índice de columna
-            // Cada columna se desplaza COLUMN_WIDTH píxeles
-            const colOffset = index * COLUMN_WIDTH;
-            
-            // Padding base + offset de columna
-            const padding = (index === 0 ? PADDING * 3 : PADDING) + colOffset;
-            
-            // ALINEAR AL PIN, no a la etiqueta anterior
-            label.align(alignment, pinElement, padding);
-            group.append(label);
-        });
-    
         return group;
     }
     
