@@ -2,11 +2,9 @@
 import {Group} from '../elements/Group.js';
 import {Rect} from '../elements/Rect.js';
 import {Text} from '../elements/Text.js';
-import {CORNERS} from "../Constants.js";
+import {CORNERS, PADDING, FONTSIZE} from "../Constants.js";
 
 export class PinLabel extends Group {
-
-
     constructor(text, options = {}) {
         super(); // Create a group to contain our elements
 
@@ -16,6 +14,7 @@ export class PinLabel extends Group {
             borderRadius = CORNERS,
             backgroundColor = '#f1c863',
             textColor = '#000000',
+            columnWidth = 160
         } = options;
 
         // Create text element
@@ -25,13 +24,15 @@ export class PinLabel extends Group {
 
         // Get approximate text dimensions
         const textBBox = textElement.getBoundingBox();
+        const rectWidth = Math.max(textBBox.width + (padding * 2), columnWidth);
 
 
         // Create background rectangle with padding
         const rect = new Rect(
             0,
             0,
-            textBBox.width + (padding * 2),
+            rectWidth,
+            //textBBox.width + (padding * 2),
             textBBox.height + (padding * 2),
             {
                 'fill': backgroundColor,
@@ -43,9 +44,45 @@ export class PinLabel extends Group {
         // Add elements to the group (background first, then text)
         this.append(rect);
         this.append(textElement);
+        this.columnWidth = rectWidth;
+        this._text = text;
+        this._bgColor = backgroundColor;
     }
 
+    alignToColumn(alignment, reference, columnIndex, padding = 0) {
+        const myBBox = this.getBoundingBox();
+        const refBox = reference.getBoundingBox();
 
+        const colSpacing = 170;
+        const baseX = refBBox.x - (columnIndex * colSpacing);
+        const targetY = refBBox.y + (refBBox.height / 2) - (myBBox.height / 2);
+
+        let targetX = 0;
+        let rotationAngle = 0;
+
+        switch (alignment) {
+            case 'leftof':
+                targetX = baseX - myBBox.width - padding;
+                break;
+            case 'rightof':
+                targetX = baseX + refBBox.width + padding;
+                break;
+            case 'above':
+                targetX = baseX;
+                targetY = refBBox.y - padding - myBBox.height;
+                rotationAngle = -90;
+                break;
+            case 'under':
+                targetX = baseX;
+                targetY = refBBox.y + refBBox.height + padding;
+                rotationAngle = -90;
+                break;
+        }
+
+        this.setTranslate(targetX, targetY);
+        this.setRotation(rotationAngle);
+    }
+    
     /**
      * Align the label with respect to another element.
      *
