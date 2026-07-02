@@ -2,7 +2,7 @@
 import {Group} from '../elements/Group.js';
 import {Rect} from '../elements/Rect.js';
 import {Text} from '../elements/Text.js';
-import {CORNERS, PADDING, FONTSIZE} from "../Constants.js";
+import {CORNERS, PADDING, FONTSIZE, COLUMN_WIDTH} from "../Constants.js";
 
 export class PinLabel extends Group {
     constructor(text, options = {}) {
@@ -14,7 +14,7 @@ export class PinLabel extends Group {
             borderRadius = CORNERS,
             backgroundColor = '#f1c863',
             textColor = '#000000',
-            columnWidth = 160
+            columnWidth = COLUMN_WIDTH
         } = options;
 
         // Create text element
@@ -55,9 +55,8 @@ export class PinLabel extends Group {
 
         const colSpacing = 170;
         const baseX = refBBox.x - (columnIndex * colSpacing);
-        const targetY = refBBox.y + (refBBox.height / 2) - (myBBox.height / 2);
-
         let targetX = 0;
+        let targetY = refBBox.y + (refBBox.height / 2) - (myBBox.height / 2);
         let rotationAngle = 0;
 
         switch (alignment) {
