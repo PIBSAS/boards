@@ -1,4 +1,5 @@
 {
+  "pinouts/ESP32-S3-16MB-PSRAM-8MB.yaml": "ESP32 S3 N16R8 Octal SPIRAM",
   "pinouts/a4988.yaml": "A4988 Motor Driver",
   "pinouts/adxl345.yaml": "ADXL345",
   "pinouts/dfplayer-mini.yaml": "DFPlayer Mini",
